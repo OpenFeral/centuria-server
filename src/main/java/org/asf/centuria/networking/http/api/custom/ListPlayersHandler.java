@@ -22,7 +22,7 @@ public class ListPlayersHandler extends HttpPushProcessor {
 			try {
 				// Load helper
 				InputStream strm = InventoryItemDownloadPacket.class.getClassLoader()
-						.getResourceAsStream("spawns.json");
+						.getResourceAsStream("content/world/spawns.json");
 				helper = JsonParser.parseString(new String(strm.readAllBytes(), "UTF-8")).getAsJsonObject().get("Maps")
 						.getAsJsonObject();
 				strm.close();
