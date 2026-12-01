@@ -959,6 +959,8 @@ public class Centuria {
 			save.addProperty("allowGiveItemCurrency", defaultAllowGiveItemCurrency);
 			save.addProperty("allowGiveItemResources", defaultAllowGiveItemResources);
 			save.addProperty("allowGiveItemEnigmas", defaultAllowGiveItemEnigmas);
+			save.addProperty("allowSkipTwiggleWork", defaultAllowSkipTwiggleWork);
+			save.addProperty("enableCreativeRestock", defaultEnableCreativeRestock);
 			save.add("saveColors", colors);
 			save.add("saveNamePrefixes", prefixes);
 			saves.add(defaultSaveName, save);
