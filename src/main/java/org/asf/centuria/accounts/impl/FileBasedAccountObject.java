@@ -66,9 +66,10 @@ public class FileBasedAccountObject extends CenturiaAccount {
 			// Load inventories
 			sharedInv = new FileBasedPlayerInventory(userUUID, "");
 			SaveMode mode = getSaveMode();
-			if (mode == SaveMode.SINGLE)
+			if (mode == SaveMode.SINGLE) {
+				// Single save mode
 				mainInv = sharedInv;
-			else if (!sharedInv.getItem("savemanifest").getAsJsonObject().has("activeSave")) {
+			} else if (!sharedInv.getItem("savemanifest").getAsJsonObject().has("activeSave")) {
 				// Clean up
 				mode = SaveMode.SINGLE;
 				sharedInv.deleteItem("savemanifest");
@@ -393,11 +394,12 @@ public class FileBasedAccountObject extends CenturiaAccount {
 
 	@Override
 	public void forceNameChange() {
-		if (!isRenameRequired())
+		if (!isRenameRequired()) {
 			try {
 				new File("accounts/" + userUUID + ".requirechangename").createNewFile();
 			} catch (IOException e) {
 			}
+		}
 	}
 
 	@Override
