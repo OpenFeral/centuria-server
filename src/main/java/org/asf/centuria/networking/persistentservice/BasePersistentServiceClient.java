@@ -120,8 +120,8 @@ public abstract class BasePersistentServiceClient<T extends BasePersistentServic
 
 			@Override
 			public int read(char[] cbuf, int off, int len) throws IOException {
-				byte[] data = new byte[cbuf.length];
-				int l = client.getInputStream().read(data);
+				byte[] data = new byte[len];
+				int l = client.getInputStream().read(data, 0, len);
 				for (int i = 0; i < l; i++) {
 					cbuf[off + i] = (char) data[i];
 				}
