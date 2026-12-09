@@ -80,8 +80,8 @@ public class GameRegistrationHandler extends HttpPushHandler {
 
 			// Verify login name validity
 			if (!accountName.matches("^[A-Za-z0-9@._#]+$") || accountName.contains(".cred")
-					|| !accountName.matches(".*[A-Za-z0-9]+.*") || accountName.isBlank()
-					|| accountName.length() > 320) {
+					|| !accountName.matches(".*[A-Za-z0-9]+.*") || accountName.isBlank() || accountName.length() > 320
+					|| accountName.contains("..")) {
 				// Reply with error
 				response.addProperty("error", "invalid_username");
 				setResponseContent("text/json", response.toString());
@@ -90,7 +90,8 @@ public class GameRegistrationHandler extends HttpPushHandler {
 			}
 
 			// Verify name validity
-			if (!displayName.matches("^[0-9A-Za-z\\-_. ]+") || displayName.length() > 16 || displayName.length() < 2) {
+			if (!displayName.matches("^[0-9A-Za-z\\-_. ]+") || displayName.length() > 16 || displayName.length() < 2
+					|| displayName.contains("..")) {
 				// Reply with error
 				response.addProperty("error", "display_name_invalid_format");
 				setResponseContent("text/json", response.toString());

@@ -120,7 +120,8 @@ public class ChangeDisplayNameHandler extends HttpPushHandler {
 					manager.lockDisplayName(oldName, "-1");
 				}
 			} else {
-				if (!newName.matches("^[0-9A-Za-z\\-_. ]+") || newName.length() > 16 || newName.length() < 2) {
+				if (!newName.matches("^[0-9A-Za-z\\-_. ]+") || newName.length() > 16 || newName.length() < 2
+						|| newName.contains("..")) {
 					response.addProperty("status", "failure");
 					response.addProperty("error", "invalid_display_name");
 					response.addProperty("error_message", "Invalid display name.");

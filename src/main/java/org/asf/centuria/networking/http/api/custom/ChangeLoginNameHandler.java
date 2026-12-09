@@ -112,7 +112,8 @@ public class ChangeLoginNameHandler extends HttpPushHandler {
 				manager.releaseLoginName(oldName);
 			} else {
 				if (!newName.matches("^[A-Za-z0-9@._#]+$") || newName.contains(".cred")
-						|| !newName.matches(".*[A-Za-z0-9]+.*") || newName.isBlank() || newName.length() > 320) {
+						|| !newName.matches(".*[A-Za-z0-9]+.*") || newName.isBlank() || newName.length() > 320
+						|| newName.contains("..")) {
 					// Reply with error
 					response.addProperty("status", "failure");
 					response.addProperty("error", "invalid_login_name");
