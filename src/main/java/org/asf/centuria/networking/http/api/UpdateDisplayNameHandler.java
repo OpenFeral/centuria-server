@@ -88,7 +88,8 @@ public class UpdateDisplayNameHandler extends HttpPushHandler {
 				manager.makePasswordUpdateRequested(acc.getAccountID());
 			} else {
 				JsonObject response = new JsonObject();
-				if (!newName.matches("^[0-9A-Za-z\\-_. ]+") || newName.length() > 16 || newName.length() < 2) {
+				if (!newName.matches("^[0-9A-Za-z\\-_. ]+") || newName.length() > 16 || newName.length() < 2
+						|| newName.contains("..")) {
 					response.addProperty("error", "display_name_invalid_format");
 					setResponseContent("text/json", response.toString());
 					return;

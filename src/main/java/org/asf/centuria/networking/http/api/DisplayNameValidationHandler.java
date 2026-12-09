@@ -29,7 +29,8 @@ public class DisplayNameValidationHandler extends HttpPushHandler {
 				return;
 			}
 
-			if (!name.matches("^[0-9A-Za-z\\-_. ]+") || name.length() > 16 || name.length() < 2) {
+			if (!name.matches("^[0-9A-Za-z\\-_. ]+") || name.length() > 16 || name.length() < 2
+					|| name.contains("..")) {
 				response.addProperty("error", "display_name_invalid_format");
 				setResponseContent("text/json", response.toString());
 				return;

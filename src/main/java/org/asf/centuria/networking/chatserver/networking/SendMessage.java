@@ -2881,7 +2881,7 @@ public class SendMessage extends AbstractChatPacket {
 									cmd + " " + task, client);
 							return true;
 						}
-						if (!name.matches("^[A-Za-z0-9_\\-. ]+")) {
+						if (!name.matches("^[A-Za-z0-9_\\-. ]+") || name.contains("..")) {
 							// Invalid argument
 							systemMessage(
 									"Invalid argument: name: contains invalid characters, can only be alphanumeric, contain spaces, dots, dashes and underscores",
@@ -2989,7 +2989,7 @@ public class SendMessage extends AbstractChatPacket {
 									cmd + " " + task, client);
 							return true;
 						}
-						if (!name.matches("^[A-Za-z0-9_\\-. ]+")) {
+						if (!name.matches("^[A-Za-z0-9_\\-. ]+") || name.contains("..")) {
 							// Invalid argument
 							systemMessage(
 									"Invalid argument: name: contains invalid characters, can only be alphanumeric, contain spaces, dots, dashes and underscores",
@@ -3090,7 +3090,7 @@ public class SendMessage extends AbstractChatPacket {
 									cmd + " " + task, client);
 							return true;
 						}
-						if (!name.matches("^[A-Za-z0-9_\\-. ]+")) {
+						if (!name.matches("^[A-Za-z0-9_\\-. ]+") || name.contains("..")) {
 							// Invalid argument
 							systemMessage(
 									"Invalid argument: name: contains invalid characters, can only be alphanumeric, contain spaces, dots, dashes and underscores",
@@ -3113,7 +3113,7 @@ public class SendMessage extends AbstractChatPacket {
 							systemMessage("Missing argument: new name", cmd + " " + task, client);
 							return true;
 						}
-						if (!newName.matches("^[A-Za-z0-9_\\-. ]+")) {
+						if (!newName.matches("^[A-Za-z0-9_\\-. ]+") || newName.contains("..")) {
 							// Invalid argument
 							systemMessage(
 									"Invalid argument: new name: contains invalid characters, can only be alphanumeric, contain spaces, dots, dashes and underscores",
@@ -3201,7 +3201,7 @@ public class SendMessage extends AbstractChatPacket {
 									cmd + " " + task, client);
 							return true;
 						}
-						if (!name.matches("^[A-Za-z0-9_\\-. ]+")) {
+						if (!name.matches("^[A-Za-z0-9_\\-. ]+") || name.contains("..")) {
 							// Invalid argument
 							systemMessage(
 									"Invalid argument: name: contains invalid characters, can only be alphanumeric, contain spaces, dots, dashes and underscores",
@@ -3279,7 +3279,7 @@ public class SendMessage extends AbstractChatPacket {
 									cmd + " " + task, client);
 							return true;
 						}
-						if (!name.matches("^[A-Za-z0-9_\\-. ]+")) {
+						if (!name.matches("^[A-Za-z0-9_\\-. ]+") || name.contains("..")) {
 							// Invalid argument
 							systemMessage(
 									"Invalid argument: name: contains invalid characters, can only be alphanumeric, contain spaces, dots, dashes and underscores",
@@ -3371,7 +3371,7 @@ public class SendMessage extends AbstractChatPacket {
 									cmd + " " + task, client);
 							return true;
 						}
-						if (!name.matches("^[A-Za-z0-9_\\-. ]+")) {
+						if (!name.matches("^[A-Za-z0-9_\\-. ]+") || name.contains("..")) {
 							// Invalid argument
 							systemMessage(
 									"Invalid argument: name: contains invalid characters, can only be alphanumeric, contain spaces, dots, dashes and underscores",
@@ -3464,7 +3464,7 @@ public class SendMessage extends AbstractChatPacket {
 									cmd + " " + task, client);
 							return true;
 						}
-						if (!name.matches("^[A-Za-z0-9_\\-. ]+")) {
+						if (!name.matches("^[A-Za-z0-9_\\-. ]+") || name.contains("..")) {
 							// Invalid argument
 							systemMessage(
 									"Invalid argument: name: contains invalid characters, can only be alphanumeric, contain spaces, dots, dashes and underscores",
@@ -3557,7 +3557,7 @@ public class SendMessage extends AbstractChatPacket {
 									cmd + " " + task, client);
 							return true;
 						}
-						if (!name.matches("^[A-Za-z0-9_\\-. ]+")) {
+						if (!name.matches("^[A-Za-z0-9_\\-. ]+") || name.contains("..")) {
 							// Invalid argument
 							systemMessage(
 									"Invalid argument: name: contains invalid characters, can only be alphanumeric, contain spaces, dots, dashes and underscores",
@@ -3612,7 +3612,7 @@ public class SendMessage extends AbstractChatPacket {
 									cmd + " " + task, client);
 							return true;
 						}
-						if (!name.matches("^[A-Za-z0-9_\\-. ]+")) {
+						if (!name.matches("^[A-Za-z0-9_\\-. ]+") || name.contains("..")) {
 							// Invalid argument
 							systemMessage(
 									"Invalid argument: name: contains invalid characters, can only be alphanumeric, contain spaces, dots, dashes and underscores",
@@ -5666,7 +5666,7 @@ public class SendMessage extends AbstractChatPacket {
 
 						// Parse arguments
 						id = args.get(0);
-						if (!id.matches("^[A-Za-z0-9_\\-. ]+$")) {
+						if (!id.matches("^[A-Za-z0-9_\\-. ]+$") || id.contains("..")) {
 							// Invalid ID
 							systemMessage("Invalid argument: ID: invalid tag ID", cmd, client);
 							return true;
@@ -5711,7 +5711,7 @@ public class SendMessage extends AbstractChatPacket {
 
 						// Parse arguments
 						id = args.get(0);
-						if (!id.matches("^[A-Za-z0-9_\\-. ]+$")) {
+						if (!id.matches("^[A-Za-z0-9_\\-. ]+$") || id.contains("..")) {
 							// Invalid ID
 							systemMessage("Invalid argument: ID: invalid tag ID", cmd, client);
 							return true;

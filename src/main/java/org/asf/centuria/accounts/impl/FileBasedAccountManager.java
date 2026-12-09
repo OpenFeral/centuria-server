@@ -94,7 +94,8 @@ public class FileBasedAccountManager extends AccountManager {
 	public String authenticate(String username, char[] password) {
 		// Check name validity
 		if (!username.matches("^[A-Za-z0-9@._#]+$") || username.contains(".cred")
-				|| !username.matches(".*[A-Za-z0-9]+.*") || username.isBlank() || password.length < 1)
+				|| !username.matches(".*[A-Za-z0-9]+.*") || username.isBlank() || password.length < 1
+				|| username.contains(".."))
 			return null;
 
 		// Find the account
@@ -217,7 +218,8 @@ public class FileBasedAccountManager extends AccountManager {
 	public String register(String username) {
 		// Check name validity
 		if (!username.matches("^[A-Za-z0-9@._#]+$") || username.contains(".cred")
-				|| !username.matches(".*[A-Za-z0-9]+.*") || username.isBlank() || username.length() > 320)
+				|| !username.matches(".*[A-Za-z0-9]+.*") || username.isBlank() || username.length() > 320
+				|| username.contains(".."))
 			return null;
 
 		// Prevent banned and filtered words as well as blacklisted names
@@ -366,7 +368,7 @@ public class FileBasedAccountManager extends AccountManager {
 	public String getUserByLoginName(String loginName) {
 		// Check name validity
 		if (!loginName.matches("^[A-Za-z0-9@._#]+$") || loginName.contains(".cred")
-				|| !loginName.matches(".*[A-Za-z0-9]+.*") || loginName.isBlank())
+				|| !loginName.matches(".*[A-Za-z0-9]+.*") || loginName.isBlank() || loginName.contains(".."))
 			return null;
 
 		// Find the account
@@ -391,7 +393,8 @@ public class FileBasedAccountManager extends AccountManager {
 	@Override
 	public String getUserByDisplayName(String displayName) {
 		// Check validity
-		if (!displayName.matches("^[0-9A-Za-z\\-_. ]+") || displayName.length() > 16 || displayName.length() < 2)
+		if (!displayName.matches("^[0-9A-Za-z\\-_. ]+") || displayName.length() > 16 || displayName.length() < 2
+				|| displayName.contains(".."))
 			return null;
 
 		// Find file
@@ -502,7 +505,8 @@ public class FileBasedAccountManager extends AccountManager {
 	public void releaseLoginName(String username) {
 		// Check name validity
 		if (!username.matches("^[A-Za-z0-9@._#]+$") || username.contains(".cred")
-				|| !username.matches(".*[A-Za-z0-9]+.*") || username.isBlank() || username.length() > 320)
+				|| !username.matches(".*[A-Za-z0-9]+.*") || username.isBlank() || username.length() > 320
+				|| username.contains(".."))
 			return;
 		File f = new File("accounts/" + username);
 		if (f.exists())

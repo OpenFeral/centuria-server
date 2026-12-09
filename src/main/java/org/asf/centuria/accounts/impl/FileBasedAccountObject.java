@@ -177,7 +177,7 @@ public class FileBasedAccountObject extends CenturiaAccount {
 		// Check name validity
 		if (!username.matches("^[A-Za-z0-9@._#]+$") || username.contains(".cred")
 				|| !username.matches(".*[A-Za-z0-9]+.*") || username.isBlank() || username.length() > 320
-				|| AccountManager.getInstance().getUserByLoginName(username) != null)
+				|| username.contains("..") || AccountManager.getInstance().getUserByLoginName(username) != null)
 			return false;
 
 		// Prevent banned and filtered words as well as blacklisted names
@@ -207,7 +207,7 @@ public class FileBasedAccountObject extends CenturiaAccount {
 	@Override
 	public boolean updateDisplayName(String name) {
 		// Check validity
-		if (!name.matches("^[0-9A-Za-z\\-_. ]+") || name.length() > 16 || name.length() < 2)
+		if (!name.matches("^[0-9A-Za-z\\-_. ]+") || name.length() > 16 || name.length() < 2 || name.contains(".."))
 			return false;
 
 		// Prevent banned and filtered words as well as blacklisted names
@@ -762,7 +762,7 @@ public class FileBasedAccountObject extends CenturiaAccount {
 
 	@Override
 	public AccountTag getAccountTag(String id) {
-		if (!id.matches("^[A-Za-z0-9_\\-. ]+$")) {
+		if (!id.matches("^[A-Za-z0-9_\\-. ]+$") || id.contains("..")) {
 			// Invalid ID
 			throw new IllegalArgumentException("Invalid tag ID, ID contains illegal characters");
 		}
@@ -813,7 +813,7 @@ public class FileBasedAccountObject extends CenturiaAccount {
 
 	@Override
 	public boolean hasAccountTag(String id) {
-		if (!id.matches("^[A-Za-z0-9_\\-. ]+$")) {
+		if (!id.matches("^[A-Za-z0-9_\\-. ]+$") || id.contains("..")) {
 			// Invalid ID
 			throw new IllegalArgumentException("Invalid tag ID, ID contains illegal characters");
 		}
@@ -864,7 +864,7 @@ public class FileBasedAccountObject extends CenturiaAccount {
 
 	@Override
 	public AccountTag setAccountTag(String id, JsonObject value) {
-		if (!id.matches("^[A-Za-z0-9_\\-. ]+$")) {
+		if (!id.matches("^[A-Za-z0-9_\\-. ]+$") || id.contains("..")) {
 			// Invalid ID
 			throw new IllegalArgumentException("Invalid tag ID, ID contains illegal characters");
 		}
