@@ -507,7 +507,7 @@ public class FileBasedAccountObject extends CenturiaAccount {
 							}
 
 							// Save DM object
-							otherAccount.getSaveSharedInventory().setItem("dms", dms);
+							otherAccount.getSaveSharedInventory().setItem("dms", otherdms);
 						}
 					}
 				}
