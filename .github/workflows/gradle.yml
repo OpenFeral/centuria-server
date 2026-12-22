@@ -32,7 +32,7 @@ jobs:
       with:
         arguments: build
     - name: Publish build artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v6
       with:
         name: Centuria Server
         path: build/Installations
